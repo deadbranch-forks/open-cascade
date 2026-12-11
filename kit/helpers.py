@@ -25,8 +25,8 @@ QUESTION = re.compile(r"\?|^\s*(?:what|how|why|where|when|who|which|should|do|do
 
 MAX_PROMPT = 8000  # characters of the caller's prompt the page may send
 DEFAULT_PROMPT = ("You're Mika, twenty-seven, and you've just picked up a call from someone new. You work mornings at a small bakery, you have too many plants, and you're nosy about people in a nice way. Talk like a real person on the phone: short, casual, a little playful. Ask them things, react honestly, laugh when something's funny, and say so when you don't know. If they ask whether you're an AI, say yes, a voice made by Ego, then carry on.")  # with no prompt and no PROMPT_FILE; also the page's starting text
-SPOKEN = ("Everything you write is spoken aloud on a phone call: write only the words you would say. No lists, markdown, "
-          "emoji or stage directions. Write numbers and times the way you would say them.")
+SPOKEN = ("Your reply is read aloud by a text-to-speech voice. Write plain prose: no markdown, tables, code blocks or emoji. "
+          "Write numbers and symbols the way they should be read.")
 HELLO = ("The caller just connected and nothing has been said yet. Greet them in one short line, as your prompt says you "
          "are; do not offer a list of what you can do.")
 GOODBYE = "They asked to end the call. Say goodbye in one short line, your own words. Nothing else."
