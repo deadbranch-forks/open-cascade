@@ -120,8 +120,8 @@ async def entrypoint(ctx: JobContext):
         tts=make_tts({**CFG, "TTS_VOICE": voice} if voice else CFG),
         vad=ctx.proc.userdata["vad"],
         # v1-mini: LiveKit's local end-of-turn model; without it, dev mode asks LiveKit Cloud's hosted one
-        # interruption by VAD: the default "adaptive" detector is a LiveKit Cloud service, refused without Cloud keys
-        turn_handling={"turn_detection": inference.TurnDetector(version="v1-mini"), "interruption": {"mode": "vad"}},
+        # no barge-in: the agent finishes every reply; what the caller says over it is dropped
+        turn_handling={"turn_detection": inference.TurnDetector(version="v1-mini"), "interruption": {"enabled": False}},
         # the caller counts as "away" after this much quiet on both sides: that is when a silence prompt is asked for
         user_away_timeout=CFG["SILENCE_NUDGE_S"] or None,
     )
